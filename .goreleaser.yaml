@@ -1,0 +1,45 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+
+# This is an example .goreleaser.yml file with some sensible defaults.
+# Make sure to check the documentation at https://goreleaser.com
+dist: dist
+before:
+  hooks:
+    # You may remove this if you don't use go modules.
+    - go mod tidy
+builds:
+  - id: "poi-manager"
+    main: ./cmd/
+    binary: poi-manager/poi-manager
+    env:
+      - CGO_ENABLED=0
+      - GO111MODULE=on
+    ldflags:
+      - -X poi-manager.Version={{.Version}}
+    flags:
+      - -trimpath
+      - -mod=readonly
+    goos:
+      - linux
+    goarch:
+      - amd64
+
+dockers:
+  - id: poi-manager
+    goos: linux
+    goarch: amd64
+    dockerfile: docker/Dockerfile
+    ids:
+      - poi-manager
+    extra_files:
+      - docker/res
+      - docker/assets
+    skip_push: false
+    push_flags:
+      - --tls-verify=false
+    image_templates: 
+      - {{ envOrDefault "REGISTRY" "localhost:5000" }}/maas/poi-manager:{{ .Version }}
+
+release:
+  mode: keep-existing
+  disable: true

@@ -1,0 +1,84 @@
+### POI Manager - Example HTTP requests
+### Replace placeholders with your own values, then run with the REST Client extension.
+
+@client_id = REPLACE_ME
+@client_secret = REPLACE_ME
+@casdoor_base = https://your-casdoor.example.com
+@username = your-user
+@password = your-password
+
+### Login to Casdoor (OAuth2 password grant)
+# @name getToken
+POST {{casdoor_base}}/api/login/oauth/access_token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&client_id={{client_id}}&client_secret={{client_secret}}&username={{username}}&password={{password}}
+
+###
+
+@token = {{getToken.response.body.access_token}}
+
+### Create a single POI
+POST http://localhost:9090/api/v1/pois
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "name": "Test POI",
+  "description": { "value": "This is a test point of interest" },
+  "latitude": 45.4642,
+  "longitude": 9.1900
+}
+
+### Create multiple POIs (batch)
+POST http://localhost:9090/api/v1/pois/batch
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "pois": [
+    { "name": "POI 1", "description": "Batch POI 1", "latitude": 45.0, "longitude": 9.0 },
+    { "name": "POI 2", "description": "Batch POI 2", "latitude": 46.0, "longitude": 10.0 }
+  ]
+}
+
+### Get a single POI by ID
+GET http://localhost:9090/api/v1/pois/1
+Authorization: Bearer {{token}}
+
+### List POIs with pagination
+GET http://localhost:9090/api/v1/pois?limit=100&offset=0
+Authorization: Bearer {{token}}
+
+### Update a POI by ID
+PUT http://localhost:9090/api/v1/pois/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Updated POI",
+  "description": "Updated description",
+  "latitude": 45.5,
+  "longitude": 9.1
+}
+
+### Delete a POI by ID
+DELETE http://localhost:9090/api/v1/pois/48
+Authorization: Bearer {{token}}
+
+### Get POIs as GeoJSON by bounding box
+GET http://localhost:9090/api/v1/pois/geojson?min_lat=45.0&max_lat=46.0&min_lon=9.0&max_lon=10.0
+Authorization: Bearer {{token}}
+
+### Upload a POI file (CSV)
+POST http://localhost:9090/api/v1/pois/upload HTTP/1.1
+Content-Type: multipart/form-data; boundary=------------------------abcdef123456789
+
+--------------------------abcdef123456789
+Content-Disposition: form-data; name="file"; filename="italian_pois.csv"
+Content-Type: text/csv
+
+< italian_pois.csv
+
+--------------------------abcdef123456789--

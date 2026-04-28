@@ -1,0 +1,39 @@
+# Build output
+dist/
+out/
+
+# Logs and debug
+cmd/logs/
+**/logs/
+**__debug**
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Local config overrides
+**/configuration.local.yaml
+**/configuration.local.yml
+
+# Secrets / credentials (never commit)
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.jks
+**/firebase-adminsdk-*.json
+**/*service-account*.json
+
+# Database dumps
+*.sql.gz
+*.dump
+*.bak
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+.DS_Store

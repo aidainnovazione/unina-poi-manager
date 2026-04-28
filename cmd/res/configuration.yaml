@@ -1,0 +1,32 @@
+service:
+  host: ""
+  port: 9090
+  grpcPort: 9091
+  openMsg: "POI Manager Server Started!"
+
+
+log:
+  level: debug # debug, info, warn, error
+  output: file # console, file
+  file:
+    path: "logs/poi-manager.log"
+    maxSize: 1 # MB
+    maxBackups: 3 # number of backups files
+    maxAge: 7 # days
+    compress: false
+
+database:
+  type: "postgres"
+  host: "localhost"
+  port: "5436"
+  username: "postgres"
+  password: "REPLACE_ME"
+  database: "poi_manager_db"
+
+authentication:
+  enabled: true
+  jwksUrl: "https://your-casdoor.example.com/.well-known/jwks"
+  usernameClaim: "name"
+  tenantClaim: "owner"
+  rolesClaim: "roles"
+  skipUrls: ["/healh", "/swagger"]

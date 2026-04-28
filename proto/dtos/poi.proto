@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package pb;
+
+
+option go_package = "internal/pb";
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+
+message Poi {
+    int32 id = 1;
+    string name = 2;
+    google.protobuf.StringValue description = 3;
+    double latitude = 4;
+    double longitude = 5;
+    google.protobuf.Timestamp created_at = 6;
+    google.protobuf.Timestamp updated_at = 7;
+    string user = 8;
+    string tenant = 9;
+}
